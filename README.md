@@ -40,3 +40,17 @@ The suite runs ten concurrency scenarios over all nine strategy combinations.
 ## PC2 choice
 
 PC2 uses `ReentrantLock` and Conditions, following the lecturer discussion. The supplied coursework materials label PC2 inconsistently; see [PC2-DECISION.md](PC2-DECISION.md).
+## Run benchmark comparison
+
+After compiling, run:
+
+```powershell
+java -cp .\out mes.benchmark.BenchmarkRunner .\benchmark-results.csv
+```
+
+This performs one unreported 2,000-operation JVM warm-up for each strategy/workload/contention setup, then writes 162 measured rows (nine configurations, three workloads, two contention levels, three repetitions). It overwrites the named CSV file.
+
+- Workload `0`: 90% reads / 10% writes; `1`: 50% / 50%; `2`: 10% reads / 90% writes.
+- Contention `0`: low (2 producers, 2 consumers, 4 readers); `1`: high (10 producers, 10 consumers, 20 readers).
+- Compare rows with the same workload and contention. Higher throughput is better; lower median and P95 latencies are better. Check that expected and completed operation counts match and failures are zero.
+- Read and write latency are reported separately. Producer submit and consumer wait columns show average queue wait times.
