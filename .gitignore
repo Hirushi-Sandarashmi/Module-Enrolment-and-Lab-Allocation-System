@@ -1,0 +1,24 @@
+# Java and IDE build output
+out/
+**/out/
+*.class
+.idea/
+*.iml
+
+# Other IDE output
+.kotlin
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+.vscode/
+.DS_Store
