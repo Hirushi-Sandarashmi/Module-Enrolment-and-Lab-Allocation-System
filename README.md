@@ -53,4 +53,4 @@ This performs one unreported 2,000-operation JVM warm-up for each strategy/workl
 - Workload `0`: 90% reads / 10% writes; `1`: 50% / 50%; `2`: 10% reads / 90% writes.
 - Contention `0`: low (2 producers, 2 consumers, 4 readers); `1`: high (10 producers, 10 consumers, 20 readers).
 - Compare rows with the same workload and contention. Higher throughput is better; lower median and P95 latencies are better. Check that expected and completed operation counts match and failures are zero.
-- Read and write latency are reported separately. Producer submit and consumer wait columns show average queue wait times.
+- Read and write latency are reported separately in nanoseconds, so sub-microsecond reads are not rounded down to zero. Producer submit and consumer wait columns show average queue wait times.

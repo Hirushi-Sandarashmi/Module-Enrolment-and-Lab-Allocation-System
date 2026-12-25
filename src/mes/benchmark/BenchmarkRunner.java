@@ -20,7 +20,7 @@ public final class BenchmarkRunner {
     public static void main(String[] args) throws Exception {
         Path out=Path.of(args.length==0?"benchmark-results.csv":args[0]);
         try(BufferedWriter writer=Files.newBufferedWriter(out)) {
-            writer.write("pc,rw,workload,contention,repetition,read_expected,write_expected,read_completed,write_completed,elapsed_ms,throughput_ops_s,read_median_latency_us,read_p95_latency_us,write_median_latency_us,write_p95_latency_us,producer_submit_avg_us,consumer_wait_avg_us,failures");
+            writer.write("pc,rw,workload,contention,repetition,read_expected,write_expected,read_completed,write_completed,elapsed_ms,throughput_ops_s,read_median_latency_ns,read_p95_latency_ns,write_median_latency_ns,write_p95_latency_ns,producer_submit_avg_us,consumer_wait_avg_us,failures");
             writer.newLine();
             for(String pc:List.of("PC1","PC2","PC3")) for(String rw:List.of("RW1","RW2","RW3"))
                 for(int workload=0;workload<3;workload++) for(int contention=0;contention<2;contention++) {
@@ -63,7 +63,7 @@ public final class BenchmarkRunner {
                     if(request==null)return;
                     long operationStart=System.nanoTime();
                     RequestResult result=store.execute(request);
-                    writeLatency.add(TimeUnit.NANOSECONDS.toMicros(System.nanoTime()-operationStart));
+                    writeLatency.add(System.nanoTime()-operationStart);
                     writeCompleted.incrementAndGet();
                     if(!result.successful())failures.increment();
                 }
@@ -72,7 +72,7 @@ public final class BenchmarkRunner {
 
         Thread[] readerThreads=new Thread[readers];
         for(int r=0;r<readers;r++){final int part=r;readerThreads[r]=new Thread(()->{
-            try{start.await();for(int n=part;n<reads;n+=readers){long operationStart=System.nanoTime();store.snapshot();readLatency.add(TimeUnit.NANOSECONDS.toMicros(System.nanoTime()-operationStart));readCompleted.incrementAndGet();}}
+            try{start.await();for(int n=part;n<reads;n+=readers){long operationStart=System.nanoTime();store.snapshot();readLatency.add(System.nanoTime()-operationStart);readCompleted.incrementAndGet();}}
             catch(InterruptedException e){Thread.currentThread().interrupt();failures.increment();}
         },"reader-"+r);}
 
